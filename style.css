@@ -1,0 +1,255 @@
+[hidden] {
+  display: none !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: #120b09;
+  color: #fff6ea;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+}
+
+.lv-page {
+  color: #fff6ea;
+  background: #120b09;
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.lv-stage {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.lv-stage:active {
+  cursor: grabbing;
+}
+
+.lv-stage canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.lv-line {
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 0 14px #120b09, 0 0 4px #120b09;
+  pointer-events: none;
+  inset-inline: 0;
+  background: linear-gradient(#120b09e6, #120b09b3 55%, #0000);
+  padding: max(1.6rem, env(safe-area-inset-top)) max(1.25rem, 50% - 10rem) 3.5rem;
+  font: italic 400 clamp(1.3rem, 5vw, 1.8rem)/1.3 Georgia, "Noto Serif", serif;
+  position: absolute;
+  top: 0;
+  z-index: 2;
+}
+
+.lv-tag {
+  white-space: nowrap;
+  pointer-events: none;
+  background: #261813e0;
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: opacity 0.2s;
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-shadow: 0 0 0 1.5px #ffd6a8b3;
+  z-index: 3;
+}
+
+.lv-hint {
+  width: fit-content;
+  pointer-events: none;
+  opacity: 0;
+  inset-inline: 0;
+  background: #261813cc;
+  border-radius: 999px;
+  margin-inline: auto;
+  padding: 0.35rem 1rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: opacity 1.2s;
+  position: absolute;
+  bottom: 6.5rem;
+  z-index: 3;
+}
+
+.lv-hint[data-on="true"] {
+  opacity: 1;
+}
+
+.lv-failed {
+  text-align: center;
+  text-wrap: balance;
+  place-items: center;
+  padding: 2rem;
+  display: grid;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.lv-foot {
+  padding: 2.5rem 1rem max(1rem, env(safe-area-inset-bottom));
+  pointer-events: none;
+  inset-inline: 0;
+  background: linear-gradient(#0000, #120b09d9 60%);
+  justify-items: center;
+  gap: 0.6rem;
+  display: grid;
+  position: absolute;
+  bottom: 0;
+  z-index: 5;
+}
+
+.lv-foot > * {
+  pointer-events: auto;
+}
+
+.lv-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem 1.15rem;
+  font-size: 0.875rem;
+  color: rgba(255, 246, 234, 0.72);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.2s;
+}
+
+.lv-controls[data-on="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lv-controls button,
+.lv-controls label {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.lv-controls button:hover,
+.lv-controls label:hover {
+  color: #fff6ea;
+}
+
+.lv-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 11, 9, 0.88);
+  display: none;
+  place-items: center;
+  padding: 1rem;
+  z-index: 20;
+}
+
+.lv-modal-backdrop.open {
+  display: grid;
+}
+
+.lv-modal {
+  width: min(100%, 24rem);
+  background: #1f1410;
+  border: 1px solid rgba(255, 236, 214, 0.16);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.lv-modal h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.lv-modal label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  color: rgba(255, 246, 234, 0.85);
+}
+
+.lv-input {
+  background: rgba(255, 236, 214, 0.1);
+  border: 1.5px solid rgba(255, 236, 214, 0.25);
+  border-radius: 0.85rem;
+  color: #fff6ea;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.lv-input:focus {
+  border-color: #f3c07f;
+}
+
+.lv-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+.lv-btn {
+  color: #2c1810;
+  background: #f3c07f;
+  border: none;
+  border-radius: 999px;
+  padding: 0.55rem 1.2rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.lv-btn:hover {
+  background: #fad7a6;
+}
+
+.lv-btn-soft {
+  color: #fff6ea;
+  background: transparent;
+  border: 1.5px solid rgba(255, 236, 214, 0.45);
+}
+
+.lv-btn-soft:hover {
+  background: rgba(255, 236, 214, 0.12);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
